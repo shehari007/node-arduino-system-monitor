@@ -10,11 +10,8 @@
   "author": "Muhammad Sheharyar Butt",
   "license": "MIT",
   "dependencies": {
-    "@serialport/list": "^12.0.0",
-    "cpu-stat": "^2.0.1",
     "johnny-five": "^2.1.0",
-    "serialport": "^9.0.3",
-    "systeminformation": "^5.21.22",
-    "windows-cpu": "^1.1.0"
+    "serialport": "9.0.3",
+    "systeminformation": "^5.33.32"
   }
 }
