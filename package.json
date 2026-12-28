@@ -1,17 +1,48 @@
 {
   "name": "arduino-system-monitor",
-  "version": "1.0.0",
-  "description": "Basic System Monitor using Arduino",
+  "version": "2.0.0",
+  "description": "Live CPU, memory, network and disk stats from your computer on an Arduino-driven 16x2 I2C LCD, written in Node.js with Johnny-Five.",
   "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+  "bin": {
+    "arduino-system-monitor": "index.js"
   },
-  "keywords": [],
+  "scripts": {
+    "start": "node index.js",
+    "demo": "node index.js --simulate --pages all",
+    "test": "node --test",
+    "previews": "node scripts/render-previews.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shehari007/node-arduino-system-monitor.git"
+  },
+  "bugs": {
+    "url": "https://github.com/shehari007/node-arduino-system-monitor/issues"
+  },
+  "homepage": "https://github.com/shehari007/node-arduino-system-monitor#readme",
+  "keywords": [
+    "arduino",
+    "johnny-five",
+    "firmata",
+    "system-monitor",
+    "lcd",
+    "i2c",
+    "hd44780",
+    "pcf8574",
+    "hardware",
+    "nodejs"
+  ],
   "author": "Muhammad Sheharyar Butt",
   "license": "MIT",
   "dependencies": {
     "johnny-five": "^2.1.0",
-    "serialport": "9.0.3",
+    "serialport": "^13.0.0",
     "systeminformation": "^5.33.32"
+  },
+  "overrides": {
+    "serialport": "$serialport"
   }
 }

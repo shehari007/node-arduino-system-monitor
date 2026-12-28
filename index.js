@@ -1,44 +1,50 @@
-var five = require("johnny-five")
-var si = require('systeminformation')
-var board = new five.Board()
+#!/usr/bin/env node
+'use strict';
 
-board.on("ready", function () {
-  var iface = "";
-  var lcd = new five.LCD({
-    controller: "PCF8574T" // you can change this to your own specific controller
+const { parseConfig, HELP } = require('./src/cli');
+const { createSampler } = require('./src/metrics');
+const { createMonitor } = require('./src/monitor');
+const { version } = require('./package.json');
+
+async function main() {
+  const config = parseConfig(process.argv.slice(2));
+
+  if (config.help) return console.log(HELP);
+  if (config.version) return console.log(version);
+
+  // Loaded on demand so the simulator never touches the serial stack.
+  if (config.listPorts) {
+    const ports = await require('./src/devices/arduino').listPorts();
+    return console.log(ports.length ? ports.join('\n') : 'No serial ports found.');
+  }
+
+  const device = config.simulate
+    ? require('./src/devices/simulator').createSimulator()
+    : await require('./src/devices/arduino').connectArduino(config);
+
+  const monitor = createMonitor({ device, sampler: createSampler(), config });
+
+  let stopping = false;
+  const shutdown = async (code) => {
+    if (stopping) return;
+    stopping = true;
+    monitor.stop();
+    await device.close();
+    process.exit(code);
+  };
+
+  process.on('SIGINT', () => shutdown(0));
+  process.on('SIGTERM', () => shutdown(0));
+  device.onDisconnect(() => {
+    if (stopping) return;
+    console.error('Arduino disconnected.');
+    shutdown(1);
   });
-  var led = new five.Led(13);
-  lcd.backlight(50);
 
-  setInterval(() => {
+  await monitor.start();
+}
 
-    //==>CPU Usage
-    si.currentLoad()
-      .then(data => {
-        //console.log('Current CPU Load:', data);
-        //console.log('Current CPU Load (in percentage):', data.currentLoad);
-        lcd.cursor(0, 0).print('CPU:');
-        lcd.cursor(0, 4).print(parseInt(data.currentLoad) + '%');
-        parseInt(data.currentLoad) > 85 ? led.blink(400) : led.stop().off();
-      })
-      .catch(error => {
-        lcd.cursor(0, 0).print('CPU: ERR');
-      });
-
-      //==>Memory Usage
-    si.mem(function (data) {
-      lcd.cursor(0, 9).print('MEM:' + parseInt(((1 - (data.available / data.total)) * 100)) + '%');
-    })
-
-    //==>Network Usage
-    si.networkInterfaceDefault(function (data) {
-      iface = data
-    })
-    si.networkStats(iface, function (data) {
-      lcd.cursor(1, 0).print('UP:' + (data[0].tx_sec / 1048576).toFixed(1))
-      lcd.cursor(1, 10).print('DN:' + (data[0].rx_sec / 1048576).toFixed(1))
-    })
-    lcd.cursor(0, 4)
-    lcd.print('     ')
-  }, 1000)
+main().catch((error) => {
+  console.error(error.message);
+  process.exit(1);
 });

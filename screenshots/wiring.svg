@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="880" height="400" role="img" aria-label="Wiring: LCD GND to Uno GND, VCC to 5V, SDA to A4, SCL to A5" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">
+<rect width="880" height="400" rx="10" fill="#f6f7f4"/>
+
+<!-- Arduino Uno -->
+<rect x="22" y="78" width="62" height="58" rx="3" fill="#b9bec4"/>
+<rect x="22" y="210" width="50" height="46" rx="3" fill="#23272e"/>
+<rect x="46" y="44" width="374" height="236" rx="10" fill="#0a6c74"/>
+<rect x="150" y="54" width="250" height="18" rx="2" fill="#1b1f24"/>
+<rect x="196" y="252" width="204" height="18" rx="2" fill="#1b1f24"/>
+<rect x="212" y="176" width="170" height="34" rx="3" fill="#1b1f24"/>
+<text x="106" y="138" fill="#fff" font-size="24" font-weight="700">Arduino Uno R3</text>
+<text x="106" y="160" fill="#c5e4e6" font-size="14">running StandardFirmata</text>
+<circle cx="170" cy="98" r="5" fill="#ffb020"/>
+<text x="106" y="103" fill="#fff" font-size="13">LED 13</text>
+<g fill="#fff" font-size="14" font-weight="600" text-anchor="middle">
+<text x="220" y="244">5V</text><text x="264" y="244">GND</text><text x="340" y="244">A4</text><text x="380" y="244">A5</text>
+</g>
+
+<!-- Wires -->
+<g fill="none" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<path stroke="#e8b800" d="M380 261V300H470V112H556"/>
+<path stroke="#2673d9" d="M340 261V320H490V148H556"/>
+<path stroke="#2b2f36" d="M264 261V340H530V220H556"/>
+<path stroke="#d93a2f" d="M220 261V360H510V184H556"/>
+</g>
+<g fill="#d7dbdf"><circle cx="220" cy="261" r="5"/><circle cx="264" cy="261" r="5"/><circle cx="340" cy="261" r="5"/><circle cx="380" cy="261" r="5"/></g>
+
+<!-- LCD module, seen from the back -->
+<rect x="548" y="44" width="304" height="236" rx="8" fill="#0f7a45"/>
+<rect x="560" y="88" width="196" height="156" rx="4" fill="#15181d"/>
+<g fill="#d7dbdf"><circle cx="562" cy="112" r="6"/><circle cx="562" cy="148" r="6"/><circle cx="562" cy="184" r="6"/><circle cx="562" cy="220" r="6"/></g>
+<g fill="#fff" font-size="14" font-weight="600"><text x="578" y="117">SCL</text><text x="578" y="153">SDA</text><text x="578" y="189">VCC</text><text x="578" y="225">GND</text></g>
+<rect x="640" y="118" width="96" height="40" rx="3" fill="#2d3138"/>
+<text x="688" y="143" fill="#c3c8ce" font-size="13" text-anchor="middle">PCF8574T</text>
+<rect x="666" y="178" width="44" height="44" rx="3" fill="#2f6fde"/><circle cx="688" cy="200" r="13" fill="#e9edf2"/><path stroke="#5b6470" stroke-width="3" d="M680 200h16M688 192v16"/>
+<text x="688" y="238" fill="#c3c8ce" font-size="12" text-anchor="middle">contrast</text>
+<text x="700" y="72" fill="#fff" font-size="16" font-weight="700" text-anchor="middle">16x2 LCD with I2C backpack (back)</text>
+
+<!-- Legend -->
+<g font-size="15" fill="#23272e">
+<rect x="560" y="312" width="22" height="6" rx="3" fill="#2b2f36"/><text x="592" y="320">GND to GND</text>
+<rect x="710" y="312" width="22" height="6" rx="3" fill="#d93a2f"/><text x="742" y="320">VCC to 5V</text>
+<rect x="560" y="344" width="22" height="6" rx="3" fill="#2673d9"/><text x="592" y="352">SDA to A4</text>
+<rect x="710" y="344" width="22" height="6" rx="3" fill="#e8b800"/><text x="742" y="352">SCL to A5</text>
+</g>
+</svg>

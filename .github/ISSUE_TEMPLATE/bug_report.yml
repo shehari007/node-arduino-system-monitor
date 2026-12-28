@@ -1,0 +1,28 @@
+name: Bug report
+description: Something does not work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Include the command you ran and any error message.
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: Board and display
+      placeholder: Arduino Uno R3, 16x2 LCD with PCF8574T
+  - type: input
+    id: system
+    attributes:
+      label: Operating system and Node.js version
+      placeholder: Windows 11, Node.js 22.20.0
+    validations:
+      required: true
+  - type: dropdown
+    id: simulator
+    attributes:
+      label: Does it also happen with --simulate?
+      options: ["Yes", "No", "Not tried"]
